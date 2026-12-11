@@ -1,0 +1,237 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile and role metadata. Strictly owner or admin readable.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["farmer", "researcher_pending", "researcher", "doctor_pending", "doctor", "admin"] },
+        "verificationStatus": { "type": "string", "enum": ["none", "pending", "verified", "rejected"] },
+        "district": { "type": "string", "maxLength": 100 },
+        "state": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "kn", "ml", "hi", "ta", "te"] },
+        "organization": { "type": "string", "maxLength": 150 },
+        "licenseNumber": { "type": "string", "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "verificationStatus", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Registry of administrator UIDs managed strictly by existing admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "Patient": {
+      "title": "Patient",
+      "description": "Agricultural worker or patient clinical registry record protected by RBAC.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientCode": { "type": "string", "minLength": 3, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "age": { "type": "number" },
+        "gender": { "type": "string", "enum": ["Male", "Female", "Other", "Prefer not to say"] },
+        "occupation": { "type": "string", "maxLength": 100 },
+        "experienceYears": { "type": "number" },
+        "district": { "type": "string", "maxLength": 100 },
+        "state": { "type": "string", "maxLength": 100 },
+        "medicalHistory": { "type": "string", "maxLength": 1000 },
+        "priorExposureHistory": { "type": "string", "maxLength": 1000 },
+        "consentGiven": { "type": "boolean" },
+        "clinicalNotes": { "type": "string", "maxLength": 2000 },
+        "followUpDate": { "type": "string", "maxLength": 40 },
+        "lastRiskLevel": { "type": "string", "enum": ["None", "Low", "Moderate", "High"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "patientCode", "name", "age", "gender", "occupation", "district", "state", "consentGiven", "createdAt", "updatedAt"]
+    },
+    "Assessment": {
+      "title": "Assessment",
+      "description": "Completed pesticide poisoning risk assessment with ML prediction, probabilities, and Explainable AI contributions.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientId": { "type": "string", "maxLength": 128 },
+        "patientCode": { "type": "string", "maxLength": 40 },
+        "patientName": { "type": "string", "maxLength": 120 },
+        "assessmentRef": { "type": "string", "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "age": { "type": "number" },
+        "gender": { "type": "string", "maxLength": 40 },
+        "district": { "type": "string", "maxLength": 100 },
+        "state": { "type": "string", "maxLength": 100 },
+        "pesticideName": { "type": "string", "maxLength": 120 },
+        "activeIngredient": { "type": "string", "maxLength": 120 },
+        "pesticideCategory": { "type": "string", "maxLength": 60 },
+        "exposureDurationHours": { "type": "number" },
+        "exposureFrequency": { "type": "string", "maxLength": 40 },
+        "exposureRoutes": { "type": "array" },
+        "ppeUsed": { "type": "array" },
+        "symptoms": { "type": "array" },
+        "symptomSeverity": { "type": "string", "enum": ["Mild", "Moderate", "Severe"] },
+        "predictedRisk": { "type": "string", "enum": ["Low", "Moderate", "High"] },
+        "highRiskProbability": { "type": "number" },
+        "moderateRiskProbability": { "type": "number" },
+        "lowRiskProbability": { "type": "number" },
+        "modelName": { "type": "string", "maxLength": 80 },
+        "modelVersion": { "type": "string", "maxLength": 40 },
+        "emergencyTriggered": { "type": "boolean" },
+        "isSyntheticModel": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["completed", "reviewed", "archived"] },
+        "doctorNotes": { "type": "string", "maxLength": 2000 },
+        "payloadSummary": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "assessmentRef", "pesticideCategory", "predictedRisk", "modelName", "modelVersion", "emergencyTriggered", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification record without exposing sensitive clinical details in preview text.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["assessment", "high_risk_alert", "follow_up", "safety", "system"] },
+        "message": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "message", "read", "createdAt"]
+    },
+    "FeedbackItem": {
+      "title": "FeedbackItem",
+      "description": "User feedback, bug reports, and research inquiries.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "category": { "type": "string", "enum": ["general", "bug", "clinical_feedback", "research_inquiry"] },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "email", "category", "message", "status", "createdAt"]
+    },
+    "KnowledgeArticle": {
+      "title": "KnowledgeArticle",
+      "description": "Reviewed pesticide safety, PPE, storage, and emergency reference article.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "content": { "type": "string", "maxLength": 8000 },
+        "sourceReference": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "summary", "content", "sourceReference", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable security and operational audit trail.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "action": { "type": "string", "maxLength": 80 },
+        "resourceType": { "type": "string", "maxLength": 60 },
+        "resourceId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorEmail", "action", "resourceType", "summary", "createdAt"]
+    },
+    "DatasetMetadata": {
+      "title": "DatasetMetadata",
+      "description": "Metadata for uploaded or demonstration training datasets.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "rowCount": { "type": "number" },
+        "featureCount": { "type": "number" },
+        "isSynthetic": { "type": "boolean" },
+        "version": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "rowCount", "featureCount", "isSynthetic", "version", "createdAt"]
+    },
+    "ModelVersionRecord": {
+      "title": "ModelVersionRecord",
+      "description": "Versioned machine learning model metadata and calculated test metrics.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "modelName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "algorithm": { "type": "string", "maxLength": 80 },
+        "version": { "type": "string", "maxLength": 40 },
+        "accuracy": { "type": "number" },
+        "highRiskSensitivity": { "type": "number" },
+        "f1Macro": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "isSynthetic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "modelName", "algorithm", "version", "accuracy", "highRiskSensitivity", "f1Macro", "isActive", "isSynthetic", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile documents keyed by Firebase Auth UID."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role registry documents keyed by Firebase Auth UID."
+    },
+    "/patients/{patientId}": {
+      "schema": { "$ref": "#/entities/Patient" },
+      "description": "Protected agricultural worker and patient clinical records."
+    },
+    "/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/Assessment" },
+      "description": "Pesticide poisoning risk assessments and ML predictions."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User-scoped in-app notifications."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/FeedbackItem" },
+      "description": "Submitted user feedback and research inquiries."
+    },
+    "/knowledgeArticles/{articleId}": {
+      "schema": { "$ref": "#/entities/KnowledgeArticle" },
+      "description": "Medically reviewed pesticide safety knowledge articles."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only operational and security audit logs."
+    },
+    "/datasets/{datasetId}": {
+      "schema": { "$ref": "#/entities/DatasetMetadata" },
+      "description": "Research dataset metadata and version records."
+    },
+    "/modelVersions/{modelId}": {
+      "schema": { "$ref": "#/entities/ModelVersionRecord" },
+      "description": "Versioned supervised ML model training runs."
+    }
+  }
+}

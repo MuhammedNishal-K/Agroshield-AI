@@ -1,0 +1,6 @@
+{
+  "name": "AgroShield AI",
+  "description": "Intelligent Pesticide Poisoning Risk Assessment and Monitoring System powered by supervised machine learning, Explainable AI, and rural agricultural healthcare decision support.",
+  "requestFramePermissions": ["camera", "geolocation", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

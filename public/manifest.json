@@ -1,0 +1,11 @@
+{
+  "name": "AgroShield AI — Pesticide Poisoning Risk Assessment",
+  "short_name": "AgroShield AI",
+  "description": "Predict. Protect. Prevent. Intelligent pesticide poisoning risk assessment and rural agricultural safety platform.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09120E",
+  "theme_color": "#0D3B2A",
+  "orientation": "portrait-primary",
+  "categories": ["health", "medical", "education", "utilities"]
+}
